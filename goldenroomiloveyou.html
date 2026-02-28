@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სიყვარულით...</title>
+    <style>
+        :root { --pink: #ff4d94; --soft-pink: #ffb3d1; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: #fff5f8; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        
+        /* გულების ცვენა */
+        .heart { position: absolute; color: var(--pink); font-size: 20px; user-select: none; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+        /* ცენტრალური ბარათი */
+        .love-card {
+            text-align: center;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 77, 148, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--soft-pink);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            color: var(--pink);
+            font-size: 2.5rem;
+            text-shadow: 0 0 15px rgba(255, 77, 148, 0.5);
+            margin-bottom: 10px;
+        }
+
+        #display-name {
+            font-size: 1.8rem;
+            color: #d63384;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .main-text { font-size: 1.2rem; color: #777; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div class="love-card">
+        <p class="main-text">ჩემო ძვირფასო,</p>
+        <span id="display-name">საყვარელო</span>
+        <h1>მე შენ მიყვარხარ! 💖</h1>
+        <p style="color: #ff85a1;">შენ ჩემი სამყარო ხარ</p>
+    </div>
+
+    <script>
+        // სახელის ამოღება ლინკიდან (?n=ანი)
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('n');
+        if (name) document.getElementById('display-name').innerText = decodeURIComponent(name);
+
+        // გულების გენერატორი
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
